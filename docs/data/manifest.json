@@ -1,0 +1,65 @@
+{
+ "built": "2026-12-13T20:15:01Z",
+ "books": [
+  {
+   "code": "PHB",
+   "name": "Player's Handbook (2014)"
+  },
+  {
+   "code": "DMG",
+   "name": "Dungeon Master's Guide (2014)"
+  },
+  {
+   "code": "MM",
+   "name": "Monster Manual (2014)"
+  },
+  {
+   "code": "XGE",
+   "name": "Xanathar's Guide to Everything"
+  },
+  {
+   "code": "TCE",
+   "name": "Tasha's Cauldron of Everything"
+  },
+  {
+   "code": "MPMM",
+   "name": "Mordenkainen Presents: Monsters of the Multiverse"
+  },
+  {
+   "code": "ERLW",
+   "name": "Eberron: Rising from the Last War"
+  }
+ ],
+ "files": {
+  "spells": "spells.json",
+  "conditions": "conditions.json",
+  "monsters": "monsters.json",
+  "equipment": "equipment.json",
+  "weapon-properties": "weapon-properties.json",
+  "items": "items.json",
+  "classes": "classes.json",
+  "races": "races.json",
+  "feats": "feats.json",
+  "backgrounds": "backgrounds.json",
+  "rules": "rules.json"
+ },
+ "lazy": {
+  "lore": "lore.json",
+  "rules-text": "rules-text.json"
+ },
+ "counts": {
+  "spells": 477,
+  "conditions": 15,
+  "monsters": 741,
+  "lore": 741,
+  "equipment": 289,
+  "weapon-properties": 15,
+  "items": 507,
+  "classes": 116,
+  "races": 76,
+  "feats": 74,
+  "backgrounds": 14,
+  "rules": 210,
+  "rules-text": 210
+ }
+}

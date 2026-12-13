@@ -1,0 +1,84 @@
+{
+  "_about": "Hand corrections applied after automatic extraction. Keyed by record id; each field listed replaces the extracted value. Keys starting with _ are notes and are ignored.",
+  "items": {
+    "unbreakable-arrow": {
+      "consumable": false,
+      "_why": "Ammunition, but it can't be broken"
+    },
+    "pearl-of-power": {
+      "consumable": false,
+      "_why": "Reusable once per dawn"
+    },
+    "cauldron-of-rebirth": {
+      "consumable": false,
+      "_why": "Reusable; not used up"
+    }
+  },
+  "monsters": {
+    "will-o-wisp": {
+      "conditionsInflicted": [],
+      "_why": "It turns itself invisible; it doesn't make others invisible"
+    }
+  },
+  "spells": {
+    "greater-restoration": {
+      "conditions": [],
+      "_why": "Ends charm and petrification; doesn't cause them"
+    },
+    "dispel-evil-and-good": {
+      "conditions": [],
+      "_why": "Ends charmed/frightened; doesn't cause them"
+    },
+    "hallow": {
+      "conditions": [
+        "frightened"
+      ],
+      "_why": "Fear option frightens; the charm mention is a protection"
+    },
+    "gaseous-form": {
+      "conditions": [],
+      "_why": "Only says the form keeps hovering when stunned or incapacitated"
+    },
+    "scrying": {
+      "conditions": [],
+      "_why": "Mentions an invisible sensor only"
+    },
+    "mighty-fortress": {
+      "conditions": [],
+      "_why": "Mentions invisible servants only"
+    },
+    "protection-from-energy": {
+      "damageTypes": [],
+      "dealsDamage": false,
+      "_why": "Grants resistance to a chosen type; deals no damage"
+    },
+    "wall-of-water": {
+      "damageTypes": [],
+      "dealsDamage": false,
+      "_why": "Only halves fire damage passing through; deals none"
+    },
+    "speak-with-plants": {
+      "conditions": [],
+      "_why": "Can make entangle's plants release a restrained creature; doesn't restrain"
+    },
+    "bones-of-the-earth": {
+      "area": {
+        "shape": "radius",
+        "size": 10,
+        "label": "Sight and 10-foot radius"
+      },
+      "_why": "Pillars go anywhere you can see within range; the rubble of each makes a 10-foot radius of difficult terrain"
+    },
+    "branding-smite": {
+      "area": null,
+      "_why": "The 5-foot radius is the target's dim light, not an area of effect"
+    },
+    "cloud-of-daggers": {
+      "area": {
+        "shape": "cube",
+        "size": 5
+      },
+      "_why": "\"a cube 5 feet on each side\": the area reader only knows \"on a side\""
+    }
+  }
+}

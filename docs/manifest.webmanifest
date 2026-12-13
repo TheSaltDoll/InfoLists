@@ -1,0 +1,15 @@
+{
+  "name": "D&D 5e (2014) Reference",
+  "short_name": "5e Reference",
+  "start_url": "./#/spells",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1C1A2E",
+  "theme_color": "#1C1A2E",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
