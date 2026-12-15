@@ -3,7 +3,7 @@
 import { data, settings, saveSettings, bookEnabled, setBookEnabled } from "./store.js";
 import { esc, plural } from "./ui.js";
 
-export const APP_VERSION = "0.11.0";
+export const APP_VERSION = "0.11.1";
 
 export function settingsView() {
   const count = (list, code) => list.filter((r) => r.source === code).length;

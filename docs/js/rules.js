@@ -104,13 +104,7 @@ export function fillRule(view, r, anchor, fixLinks) {
   loadLazy("rules-text").then((texts) => {
     if (!box.isConnected) return;
     box.innerHTML = texts[r.id] || "<p>This section has no text.</p>";
-    for (const t of box.querySelectorAll("table")) {           // wide tables scroll sideways
-      const wrap = document.createElement("div");
-      wrap.className = "table-wrap";
-      t.replaceWith(wrap);
-      wrap.append(t);
-    }
-    fixLinks(view);
+    fixLinks(view);                                              // also puts wide tables in a sideways scroll
     if (!anchor) return;
     const el = box.querySelector(`[id="${CSS.escape(anchor)}"]`);
     if (!el) return;

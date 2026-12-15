@@ -86,8 +86,13 @@
 [data-size="xl"] { --text-scale: 1.25; }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+/* No double-tap zoom (quick taps on dice, steppers and ticks); pinch zoom still works. */
+html { -webkit-text-size-adjust: 100%; background: var(--bg); touch-action: manipulation; }
+a, button, label, summary, select, input { touch-action: manipulation; }
 html.sheet-open { overflow: hidden; }
+/* Nothing may make the page wider than the screen: on an iPhone even a moment's overflow can leave
+   the page zoomed with its right edge cut off. Wide tables scroll inside their own box instead. */
+#view { overflow-x: clip; }
 body {
   margin: 0;
   background: var(--bg);
@@ -208,8 +213,11 @@ button { cursor: pointer; }
   color: var(--ink);
   font-size: 0.94em;
   text-decoration: none;
-  white-space: nowrap;
+  /* a chip too long for the screen ("Circle of the Land (Druid): Arctic, Coast, …", a long attunement
+     line or filter option) wraps onto a second line instead of running off the right edge */
+  max-width: 100%;
 }
+.chips-row .chip { white-space: nowrap; max-width: none; }   /* the row of active filters scrolls sideways */
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .chip .x { color: inherit; opacity: 0.7; font-size: 1.1em; line-height: 1; }
 .chip small { color: var(--muted); font-size: 0.8em; }
@@ -322,7 +330,8 @@ details.feature summary small { margin-left: auto; margin-right: 8px; }
 
 .detail { padding: 4px var(--pad) 32px; }
 .detail.enter { animation: enter 180ms ease-out; }
-@keyframes enter { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+/* fades in with a slight rise; a sideways slide would push the page past the screen's right edge */
+@keyframes enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 .detail-head { display: flex; gap: 16px; align-items: center; margin: 4px 0 18px; }
 .detail-head h1 {

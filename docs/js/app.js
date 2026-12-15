@@ -1,7 +1,7 @@
 // App shell: routing, tab bar, appearance, offline support.
 
 import { data, loadData, settings, saveSettings, lookup } from "./store.js";
-import { esc } from "./ui.js";
+import { esc, wrapTables } from "./ui.js";
 import { renderListView } from "./list.js";
 import { spellList, prepareSpell, spellDetail } from "./spells.js";
 import { monsterList, prepareMonster, monsterDetail, fillMonsterLore } from "./monsters.js";
@@ -121,9 +121,10 @@ function fixLinks(root) {
   }
 }
 
-/** For text drawn after the page (monster lore, rules text): fix its links, then make its dice tappable.
+/** For text drawn after the page (monster lore, rules text): fix its links, give wide tables their own
+ *  sideways scroll, then make its dice tappable.
  *  In the rules chapters a bare "d20" stays text; only "roll a d20" and dice like "2d6" roll. */
-const linkAndRoll = (rules) => (root) => { fixLinks(root); addRolls(root, { rules }); };
+const linkAndRoll = (rules) => (root) => { fixLinks(root); wrapTables(root); addRolls(root, { rules }); };
 
 function render() {
   // The bare site address (no "#/…") opens the spell list, with its last filters.
@@ -172,6 +173,7 @@ function render() {
   if (id && route?.item && route.afterItem) route.afterItem(id);
 
   fixLinks(view);
+  wrapTables(view);
   if (rec) addRolls(view, { rules: section === "rules" });
   const detail = view.querySelector(".detail");
   if (detail && id) detail.classList.add("enter");

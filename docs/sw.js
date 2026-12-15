@@ -2,7 +2,7 @@
 // cache in the background, so a new deploy shows up on the next launch.
 // Bump VERSION whenever you add or rename files in SHELL.
 
-const VERSION = "5eref-v13";
+const VERSION = "5eref-v14";
 const SHELL = [
   "./", "index.html", "manifest.webmanifest", "css/app.css",
   "js/app.js", "js/store.js", "js/ui.js", "js/list.js", "js/spells.js", "js/conditions.js", "js/settings.js", "js/monsters.js", "js/items.js", "js/equipment.js", "js/classes.js", "js/origins.js", "js/rules.js", "js/more.js", "js/marks.js", "js/dice.js", "js/mylists.js", "js/mylistsview.js",

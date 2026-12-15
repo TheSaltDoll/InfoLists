@@ -24,6 +24,18 @@ export function plural(n, [one, many]) {
   return `${n.toLocaleString()} ${n === 1 ? one : many}`;
 }
 
+/** Put every table that isn't already in a sideways-scrolling box into one, so a wide table
+ *  scrolls on its own instead of making the whole page wider than the screen. */
+export function wrapTables(root) {
+  for (const t of root.querySelectorAll("table")) {
+    if (t.parentElement.closest(".table-wrap, .table-scroll")) continue;
+    const wrap = document.createElement("div");
+    wrap.className = "table-wrap";
+    t.replaceWith(wrap);
+    wrap.append(t);
+  }
+}
+
 /** Strip tags for search indexing. */
 export function plain(html) {
   return String(html || "").replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/gi, " ").replace(/\s+/g, " ");
