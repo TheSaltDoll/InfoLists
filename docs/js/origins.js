@@ -100,6 +100,17 @@ export function raceRow(r) {
     <span class="row-src">${esc(r.source)}</span></a>`;
 }
 
+let traitIndex = null;
+/** A race's entries in the Features list, then those of the race it builds on. */
+function traitEntries(race) {
+  if (!data.features) return [];
+  if (!traitIndex) {
+    traitIndex = new Map();
+    for (const t of data.features) if (t.kind === "race") for (const id of t.races) (traitIndex.get(id) || traitIndex.set(id, []).get(id)).push(t);
+  }
+  return [...new Set([race.id, ...(race.parents || [])].flatMap((id) => traitIndex.get(id) || []))];
+}
+
 export function raceDetail(r) {
   const parents = (r.parents || []).map((id) => data.byId.races.get(id)).filter(Boolean);
   const facts = [chip(asiText(r)), chip(r.size.join(" or ")), chip(`Speed ${speedText(r)}`)];
@@ -108,6 +119,7 @@ export function raceDetail(r) {
   if (r.languages.length) facts.push(chip(r.languages.join(", ")));
   const subs = (r.subraces || []).map((id) => data.byId.races.get(id)).filter((s) => s && bookEnabled(s.source));
   const spells = r.spells.map((id) => data.byId.spells.get(id)).filter(Boolean);
+  const traits = traitEntries(r);
   const kindText = r.kind === "race" ? "Race" : r.dragonmark ? `Dragonmark for ${parents.map((p) => p.name).join(" or ")}` : `Subrace of ${parents[0]?.name || "?"}`;
   return `
     <article class="detail">
@@ -116,6 +128,7 @@ export function raceDetail(r) {
       <div class="prose">${r.html}</div>
       ${parents.map((p) => `<details class="lore"><summary>${esc(p.name)} traits it builds on</summary><div class="prose">${p.html}</div>
         <p><a class="btn" href="#/races/${esc(p.id)}">Open ${esc(p.name)}</a></p></details>`).join("")}
+      ${traits.length ? `<h2>Traits on their own</h2><div class="class-list">${traits.map((t) => chipLink(`#/features/${t.id}`, t.name)).join("")}</div>` : ""}
       ${spells.length ? `<h2>Spells</h2><div class="class-list">${spells.map((s) => chipLink(`#/spells/${s.id}`, s.name)).join("")}</div>` : ""}
       ${subs.length ? `<h2>Subraces and variants</h2><ul class="list">${subs.map((s) => `<li>${raceRow(s)}</li>`).join("")}</ul>` : ""}
       ${r.lore ? `<details class="lore"><summary>About the ${esc(r.name.toLowerCase())}</summary><div class="prose">${r.lore}</div></details>` : ""}

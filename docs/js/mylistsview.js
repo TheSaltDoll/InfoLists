@@ -12,11 +12,11 @@ import { myLists, findMyList, createList, renameMyList, deleteMyList, removeFrom
 const NOUNS = {
   spells: ["spell", "spells"], monsters: ["creature", "creatures"], items: ["magic item", "magic items"],
   equipment: ["piece of equipment", "pieces of equipment"], classes: ["class or subclass", "classes and subclasses"],
-  races: ["race", "races"], feats: ["feat", "feats"], backgrounds: ["background", "backgrounds"],
+  features: ["feature", "features"], races: ["race", "races"], feats: ["feat", "feats"], backgrounds: ["background", "backgrounds"],
   conditions: ["condition", "conditions"], rules: ["rules section", "rules sections"],
 };
 // how each section is ordered on a list's page: the list screen's sort with this key, then by name
-const ORDER = { spells: "level", monsters: "cr", items: "rarity", equipment: "cat", classes: "class", races: "family", rules: "book" };
+const ORDER = { spells: "level", monsters: "cr", items: "rarity", equipment: "cat", classes: "class", features: "class", races: "family", rules: "book" };
 
 /** The entries of a list that still exist in the data, as { key, section, rec }. */
 function entries(l) {

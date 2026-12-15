@@ -274,6 +274,8 @@ button { cursor: pointer; }
 .switcher a[aria-current="page"] { background: var(--ink); color: var(--bg); }
 .switcher a { white-space: nowrap; }
 .switcher:has(a:nth-child(4)) a { font-size: 0.86em; padding: 7px 2px; }
+/* five choices (Character tab): each takes room for its own label, so "Backgrounds" fits at every text size */
+.switcher:has(a:nth-child(5)) a { flex: 1 1 auto; padding: 7px 4px; font-size: min(0.86em, 16px); }
 
 /* character options */
 .sigil-text { font-size: calc(var(--size) * 0.36); letter-spacing: -0.02em; }
@@ -764,6 +766,17 @@ html.selecting body { padding-bottom: calc(var(--tab-h) + var(--safe-bottom) + 6
 .my-list-page.editing .list-actions { display: flex; }
 .my-list-page .empty p { max-width: 30em; margin-left: auto; margin-right: auto; }
 .sheet-confirm .sheet-body p { margin: 10px 0; color: var(--muted); }
+
+/* ---------- Features and traits (features.js) ---------- */
+.chart th small, .chart td small { display: block; font-weight: 400; font-size: 0.8em; color: var(--muted); }
+.score-chart th, .score-chart td { padding-right: 12px; text-align: center; }
+.score-chart th:first-child, .score-chart td:first-child { text-align: left; }
+.score-chart thead tr + tr th:first-child { color: inherit; text-align: center; }
+.score-chart .score-head { font-weight: 600; border-bottom-color: var(--rule); color: var(--ink); }
+.score-chart td b { font-weight: 600; }
+.chart.tight th, .chart.tight td { padding-right: 9px; }
+.feature-link { margin: 0 0 12px; }
+.options-list { margin-top: 4px; }
 
 /* a short message above the tab bar */
 .toast {

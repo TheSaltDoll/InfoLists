@@ -12,6 +12,7 @@ const BOOK_SHORT = { ERLW: "Eberron" };
 export const CHAR_SWITCHER = [
   { key: "classes", label: "Classes" }, { key: "races", label: "Races" },
   { key: "feats", label: "Feats" }, { key: "backgrounds", label: "Backgrounds" },
+  { key: "features", label: "Features" },
 ];
 
 const parentOf = (r) => (r.kind === "class" ? r : data.byId.classes.get(r.classId));
@@ -92,9 +93,20 @@ export function classRow(r) {
 const chipLink = (href, label) => `<a class="chip" href="${esc(href)}">${esc(label)}</a>`;
 const lvlText = (f) => (f.levels ? `Levels ${f.levels.join(", ")}` : f.level ? `Level ${f.level}` : "");
 
-function featureList(features, open = false) {
-  return features.map((f) => `<details class="lore feature" ${open ? "open" : ""}><summary><span>${esc(f.name)}</span><small>${esc(lvlText(f))}</small></summary>
-    <div class="prose">${f.html}</div></details>`).join("");
+let entryIndex = null;
+/** The id of a feature's own entry in the Features list, or null for one left out (Ability Score Improvement). */
+function featureEntry(ownerId, name) {
+  if (!data.features) return null;
+  entryIndex ||= new Map(data.features.filter((r) => r.featureName && r.kind !== "race").map((r) => [`${r.owner}|${r.featureName}`, r.id]));
+  return entryIndex.get(`${ownerId}|${name}`) || null;
+}
+
+function featureList(features, ownerId, open = false) {
+  return features.map((f) => {
+    const id = featureEntry(ownerId, f.name);
+    return `<details class="lore feature" ${open ? "open" : ""}><summary><span>${esc(f.name)}</span><small>${esc(lvlText(f))}</small></summary>
+    <div class="prose">${f.html}</div>${id ? `<p class="feature-link"><a class="chip" href="#/features/${esc(id)}">Open on its own</a></p>` : ""}</details>`;
+  }).join("");
 }
 
 /** "Druid circle", "Barbarian primal path", "Wizard arcane tradition" (no doubled class name). */
@@ -131,8 +143,8 @@ function classPage(c) {
       ${c.tableHtml ? `<div class="table-scroll prose">${c.tableHtml}</div>` : ""}
       <details class="lore"><summary>Hit points, proficiencies and equipment</summary><div class="prose">${c.basicsHtml}</div></details>
       <h2>Class features</h2>
-      ${featureList(c.features)}
-      ${c.optional.length ? `<h2>Optional features <small class="note">Tasha's Cauldron</small></h2>${featureList(c.optional)}` : ""}
+      ${featureList(c.features, c.id)}
+      ${c.optional.length ? `<h2>Optional features <small class="note">Tasha's Cauldron</small></h2>${featureList(c.optional, c.id)}` : ""}
       ${c.extras.map((x) => `<details class="lore"><summary><span>${esc(x.title)}</span><small>${esc(x.source)}</small></summary><div class="prose">${x.html}</div></details>`).join("")}
       ${subs.length ? `<h2>${esc(c.subclassTitle ? c.subclassTitle + " options" : "Subclasses")}</h2><ul class="list">${subs.map((s) => `<li>${classRow(s)}</li>`).join("")}</ul>` : ""}
       ${c.lore ? `<details class="lore"><summary>About the ${esc(c.name.toLowerCase())}</summary><div class="prose">${c.lore}</div></details>` : ""}
@@ -176,7 +188,7 @@ function subclassPage(s) {
       ${s.spellTable ? `<div class="table-scroll prose sub-spells">${s.spellTable}</div>` : ""}
       ${subclassListLinks(s, c)}
       <h2>Features</h2>
-      ${featureList(s.features, true)}
+      ${featureList(s.features, s.id, true)}
       ${kin.length ? `<details class="lore xref-list"><summary>Other ${esc(c.name.toLowerCase())} options <small>${kin.length}</small></summary><ul class="list">${kin.sort((a, b) => a.name.localeCompare(b.name)).map((x) => `<li>${classRow(x)}</li>`).join("")}</ul></details>` : ""}
       <p class="source">${esc(data.bookName[s.source] || s.source)}</p>
     </article>`;

@@ -17,6 +17,8 @@ docs/                 the app (GitHub Pages publishes this folder)
     equipment.js      equipment filters, sorts, list rows, detail page
     classes.js        classes and subclasses; the Character tab's switcher
     origins.js        races and subraces, feats, backgrounds
+    features.js       Features and traits: class, subclass and racial features, choices such as invocations
+                      and maneuvers, charts, and the spellcasting summaries
     rules.js          rules sections: list and section pages
     more.js           the More tab: search everything, bookmarks and saved searches
     marks.js          saved searches (a list's filters, search and sort under a name) and the naming dialog
@@ -49,7 +51,9 @@ tools/                data pipeline (Python 3 + BeautifulSoup + lxml)
   extract_backgrounds.py backgrounds, features, suggested characteristics, variants
   upcast.py             the "casting it with a higher-level slot" tables (hand-written ones in SPECS)
   extract_rules.py      rules chapters, cut into sections (the CHAPTERS list says which)
-  link.py               runs last: points rules terms, chapter references and bare names at their pages
+  link.py               points rules terms, chapter references and bare names at their pages
+  extract_features.py   runs last, from the finished class and race files: the Features and traits list,
+                        its charts and spellcasting summaries (hand-written ones in SPLIT, SPECS and CASTING)
   audit_links.py        lists in-app links that lead nowhere (run it after a rebuild)
   overrides.json      hand corrections to auto-derived fields
 source/               (optional) the unzipped book folders, if you want to rebuild from the repo

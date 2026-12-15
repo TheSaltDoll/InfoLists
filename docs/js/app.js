@@ -10,6 +10,7 @@ import { equipmentList, prepareEquipment, equipmentDetail } from "./equipment.js
 import { classList, prepareClass, classDetail } from "./classes.js";
 import { raceList, featList, backgroundList, prepareOrigin, raceDetail, featDetail, backgroundDetail } from "./origins.js";
 import { ruleList, prepareRule, ruleDetail, fillRule } from "./rules.js";
+import { featureList, prepareFeature, featureDetail } from "./features.js";
 import { moreView, bindMore, bookmarksView, bindBookmarks, bookmarkButton, toggleBookmark } from "./more.js";
 import { conditionsView, conditionDetail } from "./conditions.js";
 import { settingsView, bindSettings } from "./settings.js";
@@ -32,7 +33,7 @@ media.addEventListener("change", applyAppearance);
 applyAppearance();
 
 // Every list screen gets a "My lists" filter (the reader's own lists, mylists.js), first in its sheet.
-for (const cfg of [spellList, monsterList, itemList, equipmentList, classList, raceList, featList, backgroundList, ruleList]) {
+for (const cfg of [spellList, monsterList, itemList, equipmentList, classList, raceList, featList, backgroundList, featureList, ruleList]) {
   cfg.filters.unshift(myListFilter(cfg.key));
 }
 
@@ -49,6 +50,7 @@ const ROUTES = {
   races: { list: raceList, detail: raceDetail, back: "Races", missing: "That race", tab: "character" },
   feats: { list: featList, detail: featDetail, back: "Feats", missing: "That feat", tab: "character" },
   backgrounds: { list: backgroundList, detail: backgroundDetail, back: "Backgrounds", missing: "That background", tab: "character" },
+  features: { list: featureList, detail: featureDetail, back: "Features", missing: "That feature", tab: "character" },
   conditions: { page: conditionsView, detail: conditionDetail, back: "Conditions", missing: "That condition", tab: "more" },
   rules: { list: ruleList, detail: ruleDetail, back: "Rules", missing: "That rules section", tab: "more",
     afterDetail: (r, anchor) => fillRule(view, r, anchor, linkAndRoll(true)) },
@@ -146,7 +148,7 @@ function render() {
   if (section === "items" || section === "equipment") {
     if (settings.lastItemsList !== section) { settings.lastItemsList = section; saveSettings(); }
   }
-  if (["classes", "races", "feats", "backgrounds"].includes(section)) {
+  if (["classes", "races", "feats", "backgrounds", "features"].includes(section)) {
     if (settings.lastCharList !== section) { settings.lastCharList = section; saveSettings(); }
   }
   setTab(section);
@@ -206,7 +208,8 @@ async function start() {
   view.innerHTML = `<div class="loading">Opening the books…</div>`;
   try {
     await loadData({ spells: prepareSpell, monsters: prepareMonster, items: prepareItem, equipment: prepareEquipment,
-      classes: prepareClass, races: prepareOrigin, feats: prepareOrigin, backgrounds: prepareOrigin, rules: prepareRule });
+      classes: prepareClass, races: prepareOrigin, feats: prepareOrigin, backgrounds: prepareOrigin, rules: prepareRule,
+      features: prepareFeature });
   } catch (err) {
     view.innerHTML = `<div class="empty"><p>The data files couldn't be loaded (${esc(err.message)}). Check your connection and reload.</p><button class="btn" type="button" onclick="location.reload()">Reload</button></div>`;
     return;

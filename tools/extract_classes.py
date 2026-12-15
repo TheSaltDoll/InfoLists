@@ -324,10 +324,13 @@ def parse_tce_class_additions(path, cls_name, sub_levels):
 def parse_xge(path, sub_levels_by_class):
     nodes = list(flatten(load_article(path)))
     secs = tree(nodes)
-    cls, subs = None, []
+    cls, subs, extras = None, [], {}
     for s in [s for s in secs if s.level == 2]:
         if s.title in CLASS_NAMES:
             cls = s.title
+            continue
+        if cls == "Warlock" and s.title == "Eldritch Invocations":     # Xanathar's adds 14 invocations
+            extras.setdefault(cls, []).append({"title": s.title, "source": "XGE", "html": html_of(nodes, s)})
             continue
         ns = body(nodes, s)
         lvl_table = next((n for n in ns if n.name == "table" and re.search(r"level", text_of(n.find("tr") or n), re.I)
@@ -338,7 +341,7 @@ def parse_xge(path, sub_levels_by_class):
         feat_secs = [c for c in s.children if not c.title.endswith(" Features")]
         # the "<Subclass> Features" heading holds the table; real features are its siblings
         subs.append(parse_subclass(nodes, s, cls, "XGE", sub_levels_by_class.get(cls, []), feat_secs, levels))
-    return subs
+    return subs, extras
 
 
 def parse_dmg(path, sub_levels_by_class):
@@ -395,7 +398,10 @@ def main():
         by_name[name]["optional"] = optional
         by_name[name]["extras"] += extras
         subclasses += subs
-    subclasses += parse_xge(page_path(root, "Xanathars Guide to Everything", "Character Options_ Subclasses"), sub_levels_by_class)
+    xge_subs, xge_extras = parse_xge(page_path(root, "Xanathars Guide to Everything", "Character Options_ Subclasses"), sub_levels_by_class)
+    subclasses += xge_subs
+    for name, extras in xge_extras.items():
+        by_name[name]["extras"] += extras
     subclasses += parse_dmg(page_path(root, "Dungeon Masters Guide (2014)", "Creating Nonplayer Characters"), sub_levels_by_class)
 
     mins = multiclass_minimums(root)

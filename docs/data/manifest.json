@@ -1,5 +1,5 @@
 {
- "built": "2026-12-13T20:15:01Z",
+ "built": "2026-12-15T16:34:22Z",
  "books": [
   {
    "code": "PHB",
@@ -41,7 +41,8 @@
   "races": "races.json",
   "feats": "feats.json",
   "backgrounds": "backgrounds.json",
-  "rules": "rules.json"
+  "rules": "rules.json",
+  "features": "features.json"
  },
  "lazy": {
   "lore": "lore.json",
@@ -60,6 +61,7 @@
   "feats": 74,
   "backgrounds": 14,
   "rules": 210,
-  "rules-text": 210
+  "rules-text": 210,
+  "features": 1149
  }
 }

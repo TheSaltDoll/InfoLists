@@ -9,6 +9,7 @@ import { itemList } from "./items.js";
 import { equipmentList } from "./equipment.js";
 import { classList } from "./classes.js";
 import { raceList, featList, backgroundList } from "./origins.js";
+import { featureList } from "./features.js";
 import { ruleList, ruleMatches, ruleRow } from "./rules.js";
 import { parseQuery, results, describe } from "./list.js";
 import { savedLists, savedListHref, renameList, removeList, nameSheet } from "./marks.js";
@@ -25,9 +26,9 @@ const conditionList = {
 };
 
 // Search order: the sections people look things up in most often come first.
-export const SECTIONS = [spellList, monsterList, itemList, equipmentList, classList, raceList, featList, backgroundList, conditionList, ruleList];
+export const SECTIONS = [spellList, monsterList, itemList, equipmentList, classList, featureList, raceList, featList, backgroundList, conditionList, ruleList];
 export const LABEL = { spells: "Spells", monsters: "Creatures", items: "Magic items", equipment: "Equipment", classes: "Classes and subclasses",
-  races: "Races", feats: "Feats", backgrounds: "Backgrounds", conditions: "Conditions", rules: "Rules" };
+  features: "Features and traits", races: "Races", feats: "Feats", backgrounds: "Backgrounds", conditions: "Conditions", rules: "Rules" };
 const SHOWN = 4;
 
 /** Closer name matches first: exact, then starts with, then a word starts with, then anything else. */

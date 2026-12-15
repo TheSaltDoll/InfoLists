@@ -48,6 +48,11 @@ def main():
             (lazy if name in LAZY else files)[key] = name
     # links that needed every file to exist (rules sections, chapter references, bare names)
     subprocess.run([sys.executable, "-I", os.path.join(HERE, "link.py"), out_dir], check=True)
+    # the Features list is cut from the finished class and race files, so it runs after the linker
+    subprocess.run([sys.executable, "-I", os.path.join(HERE, "extract_features.py"), out_dir], check=True)
+    with open(os.path.join(out_dir, "features.json"), encoding="utf-8") as fh:
+        counts["features"] = len(json.load(fh))
+    files["features"] = "features.json"
     manifest = {
         "built": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "books": [{"code": code, "name": name} for code, name in BOOKS.values()],

@@ -2,11 +2,11 @@
 // cache in the background, so a new deploy shows up on the next launch.
 // Bump VERSION whenever you add or rename files in SHELL.
 
-const VERSION = "5eref-v14";
+const VERSION = "5eref-v15";
 const SHELL = [
   "./", "index.html", "manifest.webmanifest", "css/app.css",
-  "js/app.js", "js/store.js", "js/ui.js", "js/list.js", "js/spells.js", "js/conditions.js", "js/settings.js", "js/monsters.js", "js/items.js", "js/equipment.js", "js/classes.js", "js/origins.js", "js/rules.js", "js/more.js", "js/marks.js", "js/dice.js", "js/mylists.js", "js/mylistsview.js",
-  "data/manifest.json", "data/spells.json", "data/conditions.json", "data/monsters.json", "data/lore.json", "data/items.json", "data/equipment.json", "data/weapon-properties.json", "data/classes.json", "data/races.json", "data/feats.json", "data/backgrounds.json", "data/rules.json", "data/rules-text.json",
+  "js/app.js", "js/store.js", "js/ui.js", "js/list.js", "js/spells.js", "js/conditions.js", "js/settings.js", "js/monsters.js", "js/items.js", "js/equipment.js", "js/classes.js", "js/origins.js", "js/rules.js", "js/more.js", "js/marks.js", "js/dice.js", "js/mylists.js", "js/mylistsview.js", "js/features.js",
+  "data/manifest.json", "data/spells.json", "data/conditions.json", "data/monsters.json", "data/lore.json", "data/items.json", "data/equipment.json", "data/weapon-properties.json", "data/classes.json", "data/races.json", "data/feats.json", "data/backgrounds.json", "data/rules.json", "data/rules-text.json", "data/features.json",
   "fonts/alegreya-latin-400-normal.woff2", "fonts/alegreya-latin-400-italic.woff2", "fonts/alegreya-latin-500-normal.woff2",
   "fonts/alegreya-latin-700-normal.woff2", "fonts/alegreya-latin-700-italic.woff2",
   "fonts/alegreya-sans-latin-400-normal.woff2", "fonts/alegreya-sans-latin-400-italic.woff2",

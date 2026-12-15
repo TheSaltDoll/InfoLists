@@ -3,7 +3,7 @@
 import { data, settings, saveSettings, bookEnabled, setBookEnabled } from "./store.js";
 import { esc, plural } from "./ui.js";
 
-export const APP_VERSION = "0.11.1";
+export const APP_VERSION = "0.12.0";
 
 export function settingsView() {
   const count = (list, code) => list.filter((r) => r.source === code).length;
@@ -12,6 +12,7 @@ export function settingsView() {
       [data.items.filter((r) => !r.versions), ["magic item", "magic items"]], [data.equipment, ["piece of equipment", "pieces of equipment"]],
       [data.classes.filter((c) => c.kind === "class"), ["class", "classes"]], [data.classes.filter((c) => c.kind === "subclass"), ["subclass", "subclasses"]],
       [data.races, ["race or subrace", "races and subraces"]], [data.feats, ["feat", "feats"]], [data.backgrounds, ["background", "backgrounds"]],
+      [data.features || [], ["feature or trait", "features and traits"]],
       [data.rules, ["rules section", "rules sections"]]]
       .map(([list, noun]) => count(list, code) && plural(count(list, code), noun)).filter(Boolean);
     return parts.length ? parts.join(", ") : "Nothing yet";
