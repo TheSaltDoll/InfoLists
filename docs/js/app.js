@@ -21,6 +21,13 @@ import { myListsView, bindMyLists, myListView, bindMyList } from "./mylistsview.
 const view = document.getElementById("view");
 const tabs = document.querySelector(".tabbar");
 
+// ---------- no zoom when a text box gets focus (iPhone and iPad) ----------
+// iOS zooms in when you tap into a text box and leaves the page zoomed after. With maximum-scale=1 it
+// doesn't, and since iOS 10 pinch zoom still works with it set. Android would lose pinch zoom, so iOS only.
+const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const viewport = document.querySelector('meta[name="viewport"]');
+if (ios && viewport && !/maximum-scale/.test(viewport.content)) viewport.content += ", maximum-scale=1";
+
 // ---------- appearance ----------
 const media = matchMedia("(prefers-color-scheme: light)");
 function applyAppearance() {
