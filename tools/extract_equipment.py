@@ -1,5 +1,6 @@
 """Extract mundane equipment: PHB chapter 5 tables and descriptions, Xanathar's tool
-details, and the DMG's optional firearms and explosives.
+details, the DMG's optional firearms and explosives, and the Zeitgeist Player's Guide's
+gear and firearms (a hand transcription kept in tools/books/Zeitgeist).
 
 usage: python3 -I extract_equipment.py <source_root> <equipment.json> <weapon-properties.json>
 
@@ -12,14 +13,16 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ddb import clean_html, ddb_slug, heading_level, load_article, norm_name, page_path, slugify, text_of
+from ddb import (LOCAL_ROOT, clash_name, clean_html, ddb_slug, heading_level, load_article, norm_name, page_path,
+                 slugify, text_of)
 
 PHB_DIR = "Players Handbook (2014)"
 COIN = {"cp": 0.01, "sp": 0.1, "ep": 0.5, "gp": 1, "pp": 10}
 DAMAGE = ["acid", "bludgeoning", "cold", "fire", "force", "lightning", "necrotic", "piercing", "poison",
           "psychic", "radiant", "slashing", "thunder"]
+ZG_PROPERTIES = ["loud", "misfire", "muzzle-loading", "rifled", "scatter"]      # Zeitgeist's "new weapon traits"
 PROPERTY_NAMES = ["ammunition", "finesse", "heavy", "light", "loading", "range", "reach", "special", "thrown",
-                  "two-handed", "versatile", "burst fire", "reload"]
+                  "two-handed", "versatile", "burst fire", "reload", *ZG_PROPERTIES]
 MOUNT_CREATURES = {"donkey or mule": "mule", "horse, draft": "draft-horse", "draft horse": "draft-horse",
                    "horse, riding": "riding-horse", "riding horse": "riding-horse"}
 LAYOUT = ("flexible-double-column", "flexible-triple-column", "quad-wrap", "quad-parent", "quad-child")
@@ -342,10 +345,71 @@ def extract(root):
     except FileNotFoundError:
         pass
 
+    # ---------- Zeitgeist Player's Guide (kept in tools/books) ----------
+    try:
+        zrecs, zprops = zeitgeist_equipment(page_path(LOCAL_ROOT, "Zeitgeist", "Equipment"),
+                                            {norm_name(r["name"]) for r in recs})
+        for rec in zrecs:
+            add(rec)
+        properties.update(zprops)
+    except FileNotFoundError:
+        pass
+
     for r in recs:
         if r["html"] is None:
             del r["html"]
     return recs, properties
+
+
+def zeitgeist_equipment(path, taken):
+    """Records and weapon-property definitions from the Zeitgeist equipment page.
+
+    Every table row is an entry. data-* attributes on the table, overridden by the row's, give
+    category, group, class (simple / martial), firearm ("1"), explosive ("1"), note (a shared block
+    added under the description), rules (a shared block shown folded on the page) and html (a shared
+    block used as the description). Other descriptions are the bold run-in paragraphs ("Pistol. …").
+    A name another book already uses for a piece of equipment (taken) becomes "Pistol (Zeitgeist)"."""
+    page = os.path.basename(path).split(" - ")[0]
+    art = load_article(path)
+    nodes = list(flatten(art))
+    descs = runins(nodes)
+    blocks = {d["data-block"]: clean_html(list(d.children)) for d in art.select("div[data-block]")}
+    recs = []
+    for t in art.find_all("table"):
+        hdr = [text_of(th).lower() for th in t.find("thead").find_all("th")]
+        for tr in t.find("tbody").find_all("tr"):
+            c = dict(zip(hdr, (text_of(td) for td in tr.find_all("td"))))
+            meta = {k[5:]: v for el in (t, tr) for k, v in el.attrs.items() if k.startswith("data-")}
+            name = c.get("item") or c.get("weapon")
+            cost = c.get("cost") or c.get("price")
+            rec = {"name": clash_name(name, "ZG", taken), "category": meta["category"], "group": meta.get("group"),
+                   "source": "ZG", "ref": {"page": page}, "costText": dash(cost), "cost": parse_cost(cost),
+                   "weightText": dash(c.get("weight")), "weight": parse_weight(c.get("weight"))}
+            if rec["category"] == "Weapon":
+                dm = re.match(r"^(\d+d\d+|\d+)\s+(\w+)", dash(c.get("damage")) or "")
+                plist, rng, vers = parse_properties(c.get("properties"))
+                rec.update({"weaponClass": meta["class"], "attack": "ranged",
+                            "damageDice": dm.group(1) if dm else None, "damageType": dm.group(2).lower() if dm else None,
+                            "damageAvg": avg_dice(dm.group(1)) if dm else 0,
+                            "properties": plist, "propertiesText": dash(c.get("properties")), "range": rng, "versatile": vers})
+                if not dm:
+                    rec["damageText"] = re.sub(r"\s*\(.*\)$", "", c.get("damage") or "")      # "Special"
+                if meta.get("firearm") == "1":
+                    rec["firearm"] = True
+                if meta.get("explosive") == "1":
+                    rec["explosive"] = True
+            html = blocks[meta["html"]] if meta.get("html") else describe(name, None, descs)
+            if meta.get("note"):
+                html = (html or "") + blocks[meta["note"]]
+            rec["html"] = html
+            if meta.get("rules"):
+                rec["rulesHtml"] = blocks[meta["rules"]]
+            recs.append(rec)
+    props = {k: v for k, v in descs.items() if k in ZG_PROPERTIES}
+    missing = [r["name"] for r in recs if not r["html"]] + [p for p in ZG_PROPERTIES if p not in props]
+    if missing:
+        print("  Zeitgeist equipment without a description:", missing)
+    return recs, props
 
 
 def main():

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<!--
+  Zeitgeist Player's Guide (EN5ider), Part 2: "Equipment" (pages 2-5), transcribed by hand for this app.
+  Read by tools/extract_equipment.py (zeitgeist_equipment). Each table's rows become equipment entries;
+  the data-* attributes on a table or row set the entry's category, group and weapon class; a bold
+  run-in paragraph ("Pistol. ...") is the description of the entry with that name; a div with
+  data-block holds text shared by several entries (named by the table's data-note / data-rules,
+  or a row's data-html).
+
+  Changes from the printed guide (GM's choices, 2026-12-17):
+  - Rifled musket weighs 10 lb. (printed 3 lb.); the target pistol has the misfire property
+    (printed without it); spelling and small grammar slips fixed ("alchemist fire" -> "alchemist's fire").
+  - Gun kit (25 gp), gunsmith's tools (50 gp) and handcuffs (2 gp) are mentioned in the guide without
+    a price; the prices are the GM's. Their descriptions are put together from what the guide says.
+-->
+<html><head><meta charset="utf-8"><title>Equipment</title></head><body>
+<div class="p-article-content">
+<h1 id="Equipment">Equipment</h1>
+<p>The new technological revolution has produced new weapons, and some items are unique to the Zeitgeist adventure path. More importantly to society at large, today is a civilized time, and fashion is important to showing one's class.</p>
+
+<h2 id="CivilizedGear">Civilized Gear</h2>
+<table data-category="Adventuring gear" data-group="Civilized gear">
+<caption>Civilized Gear</caption>
+<thead><tr><th>Item</th><th>Price</th><th>Weight</th></tr></thead>
+<tbody>
+<tr><td>Fey pepper, week's supply</td><td>10 gp</td><td>—</td></tr>
+<tr><td>Gentleman's outfit</td><td>30 gp</td><td>6 lb.</td></tr>
+<tr><td>Goggles</td><td>5 gp</td><td>1 lb.</td></tr>
+<tr><td>Lady's outfit</td><td>30 gp</td><td>12 lb.</td></tr>
+<tr><td>Leaf of Nicodemus, week's supply</td><td>1 gp</td><td>—</td></tr>
+<tr><td>Pocket watch</td><td>25 gp</td><td>—</td></tr>
+<tr><td>Surgeon's kit</td><td>50 gp</td><td>2 lb.</td></tr>
+</tbody></table>
+<p><strong>Fey Pepper.</strong> This rare plant only grows near paths to the Dreaming, and since the fall of the Elfaivar Empire five hundred years ago it has been a black market item in most of Lanjyr. When chewed or smoked, the pepper makes the user giddy and upbeat. With a sufficient dosage, the user begins to hallucinate, though many claim these visions are actually glimpses into the Dreaming.</p>
+<p><strong>Gentleman's Outfit.</strong> This fine outfit includes coat, vest, cane, top hat, and more. Gentlemen do not wear goggles.</p>
+<p><strong>Goggles.</strong> Designed for working in factories or laboratories with searing chemicals or embers, these goggles are atrocious for peripheral vision. While wearing them, you gain <a class="tooltip-hover rule-tooltip" href="#/rules/phb-how-to-play/AdvantageandDisadvantage">advantage</a> on saving throws to resist effects that would blind you, but have disadvantage on Wisdom (<a class="tooltip-hover skill-tooltip" data-tooltip-href="/skills/14-tooltip" href="/sources/dnd/free-rules/playing-the-game#Skills">Perception</a>) checks.</p>
+<p><strong>Lady's Outfit.</strong> This ornate dress has an excess of weight composed of frills, whalebone corseting, multiple layers of fabric, and possibly a small hat with a lace veil. Still no goggles. Definitely no cogs either.</p>
+<p><strong>Leaf of Nicodemus.</strong> Monks cultivate this herb, which grows best on the islands of the Yerasol Archipelago. When crumbled, rolled, and smoked as a cigarette, the monk's leaf soothes nerves and sharpens perception slightly. It can be addictive if used extensively, but has no social stigma, unlike <a href="#/equipment/fey-pepper-weeks-supply">fey pepper</a>.</p>
+<p><strong>Pocket Watch.</strong> In addition to telling time, a pocket watch deters the attention of minor fey. Watches will occasionally stop, skip, or run backward in the presence of powerful fey creatures.</p>
+<p><strong>Surgeon's Kit.</strong> Whenever you treat an injured ally during a short or long rest, you may make a DC 10 Wisdom (<a class="tooltip-hover skill-tooltip" data-tooltip-href="/skills/13-tooltip" href="/sources/dnd/free-rules/playing-the-game#Skills">Medicine</a>) check. If you succeed, the first hit die that ally spends restores an additional 5 hit points. If you fail by 5 or more, that first hit die is wasted and restores no hit points. At the GM's discretion, this item might also aid the treatment of long-term afflictions.</p>
+<p>The kit holds a bone saw, debriding curette, ether, forceps, morphium, probes, retractors, scalpels, scissors, sutures, and a syringe.</p>
+
+<h2 id="ExplosiveAlchemicals">Explosive Alchemicals</h2>
+<div class="zg-block" data-block="explosive-alchemicals">
+<p>Early firearms used smoky gunpowder as propellant for their ammunition, but recent alchemical advances have produced firedust. This powdered variant of <a href="#/equipment/alchemists-fire-flask">alchemist's fire</a> produces practically no smoke when used in firearms, has a lower risk of fouling or corroding the weapon's internals, and is hydrophobic, allowing it to burn even after immersion in water.</p>
+<p>Many other firearm accelerants exist, including magmite (a granular black substance rendered in alchemical furnaces) and phlogistite (translucent red vapor slime that floats in globules if exposed to open air), but firedust is by far the most widely used. Steam engines use a variant, firegems, which burn slower but longer.</p>
+<p>While it is the source of a firearm's deadly power, firedust is relatively harmless as a weapon in its own right, since it burns too fast to cause serious wounds like traditional alchemist's fire. If someone ignites a cask full of firedust, though, the resulting explosion could seriously hurt those nearby. The dwarves of Drakr field grenadiers who use hand-held explosives, but constables and even criminals find little use for such indiscriminate destruction in an urban environment.</p>
+<h4>Example Explosion</h4>
+<p>A twenty-pound cask of firedust, roughly a foot across, explodes in a 10-foot radius. Creatures caught in the radius make a DC 12 Dexterity saving throw, taking 7d6 fire damage on a failure or half as much damage on a success. A one-ton pallet explodes in a 30-foot radius (again dealing 7d6 fire damage and requiring a DC 12 Dexterity save for half), but those within 10 feet of the explosion instead take an additional 7d6 bludgeoning damage from the expanding gases and flying debris. Any attack that deals at least 5 fire damage to a space containing the cask or pallet is sufficient to cause an explosion, though simply shooting firedust with a bullet won't cause it to explode.</p>
+</div>
+
+<h2 id="Firearms">Firearms</h2>
+<div class="zg-block" data-block="firearm-rules">
+<p>Firearms use explosive alchemicals to fire metal ammunition. Risur produces pistols, carbines, shotguns, and muskets from a variety of factories in Flint and elsewhere. Drakr possesses somewhat superior firearm technology, and it is possible to import (or custom-make) grenades and rifled versions of normal firearms. Additional innovations such as metal cartridge ammunition are known to exist, but they are the domain of specialized gunsmiths, and as yet cannot be mass-produced.</p>
+<h4>Compatibility with the Core Rules</h4>
+<p>For the specific period of firearm development of Zeitgeist, firearms use rules similar—but not identical—to those presented in EN5ider's "Keep Your Powder Dry" series. These firearms are prone to occasional misfiring, and few people use them as a primary weapon. You can adjust the level of weapons technology in your Zeitgeist campaign by using firearms rules from the different eras showcased in the "Keep Your Powder Dry" series.</p>
+<p>For the sake of weapon proficiencies, grenades are considered simple weapons. Any character proficient with a <a href="#/equipment/crossbow-hand">hand crossbow</a> is proficient with a pistol. Likewise, a <a href="#/equipment/crossbow-light">light crossbow</a> is equivalent to a carbine and shotgun, and a <a href="#/equipment/crossbow-heavy">heavy crossbow</a> is equivalent to a musket. Effects such as feats that specifically apply to crossbows also apply to firearms. (Note that every class except druids is proficient at least with light crossbows, so everyone but druids is able to use carbines and shotguns.)</p>
+<h4>Muzzle-Loading Firearms</h4>
+<p>Reloading involves drawing and tearing open a paper cartridge, which contains firedust and a bullet. The gunman pours firedust down the barrel, then packs in the bullet with a ramrod. The gunman aims and pulls a trigger, which releases the firing hammer. The hammer strikes a firegem set at the back of the barrel, which acts as a percussion cap, producing a spark inside the barrel. A typical firegem percussion cap must be replaced every few dozen shots or else there is a risk the gem will crack and misfire, but the cost is negligible.</p>
+<p>Muzzle-loading firearms are very different from crossbows, and they have longer loading times to boot. The intention is that a firearm is a great weapon to open up an engagement with, such as by shooting and then moving into melee, but in the heat of battle you might not always have time to reload it. Even gunsmiths, who tend to carry a pair of pistols, can't normally fire two guns and reload them in the same round.</p>
+<p>If the GM wishes to make firearms less cumbersome, consider replacing the Muzzle-Loading property with the <a href="#/equipment?prop=loading">Loading</a> property found in the core rules.</p>
+<h4>Combination Weapons and Bayonets</h4>
+<p>Some firearms integrate a bladed weapon into their designs, such as a dagger with a pistol that fires along the crosspiece, or a carbine that fires down the length of a longsword. Such weapons are almost always custom-built. Other firearms have attachments that let the wielder affix a melee weapon to a gun barrel. Typically this is to attach a bayonet to a carbine or musket, allowing the weapon to be used as a spear.</p>
+<p>Mechanically, these hybrid weapons function as two distinct weapons, and each would need to be enchanted separately. Their main benefit is to allow a wielder to switch between ranged and melee attacks without having to draw a new weapon.</p>
+<p>The GM should use common sense to determine whether a combination is feasible. You might be fine with a rogue using a pistol with a bayonet as if it were a rapier in melee. Likewise, a carbine/axe could theoretically work, but a pistol/spear or flail/musket is ridiculous. (Of course, if ridiculous is your style, then go wild!)</p>
+</div>
+
+<h3 id="CommonFirearms">Common Firearms</h3>
+<div class="zg-block" data-block="common-firearms"><p><em>Common firearms can be easily acquired in Risur.</em></p></div>
+<table data-category="Weapon" data-group="Common firearms" data-firearm="1" data-note="common-firearms" data-rules="firearm-rules">
+<caption>Common Firearms</caption>
+<thead><tr><th>Weapon</th><th>Cost</th><th>Damage</th><th>Weight</th><th>Properties</th></tr></thead>
+<tbody>
+<tr data-class="martial"><td>Pistol</td><td>75 gp</td><td>1d10 piercing</td><td>3 lb.</td><td>Ammunition (range 20/60), loud, misfire, muzzle-loading</td></tr>
+<tr data-class="simple"><td>Carbine</td><td>75 gp</td><td>1d12 piercing</td><td>5 lb.</td><td>Ammunition (range 50/150), loud, misfire, muzzle-loading, two-handed</td></tr>
+<tr data-class="martial"><td>Musket</td><td>90 gp</td><td>2d8 piercing</td><td>10 lb.</td><td>Ammunition (range 60/180), loud, misfire, muzzle-loading, two-handed</td></tr>
+<tr data-class="simple"><td>Shotgun</td><td>75 gp</td><td>1d10 piercing (see "Scatter")</td><td>6 lb.</td><td>Ammunition (range 30/90), loud, misfire, muzzle-loading, two-handed, scatter</td></tr>
+</tbody></table>
+
+<h3 id="AdvancedFirearms">Advanced Firearms</h3>
+<div class="zg-block" data-block="advanced-firearms"><p><em>Advanced firearms must either be hand-crafted by gunsmiths, or imported from Drakr. Increase the Favor level to requisition one by 1 step (see "Requisitioning Equipment" in the Player's Guide). Gunsmiths can craft these items.</em></p></div>
+<table data-category="Weapon" data-group="Advanced firearms" data-firearm="1" data-note="advanced-firearms" data-rules="firearm-rules">
+<caption>Advanced Firearms</caption>
+<thead><tr><th>Weapon</th><th>Cost</th><th>Damage</th><th>Weight</th><th>Properties</th></tr></thead>
+<tbody>
+<tr data-class="simple" data-firearm="0" data-explosive="1"><td>Grenade</td><td>50 gp</td><td>Special (see "Grenade")</td><td>1 lb.</td><td>Thrown (range 20/60)</td></tr>
+<tr data-class="martial"><td>Target pistol</td><td>300 gp</td><td>1d10 piercing</td><td>3 lb.</td><td>Ammunition (range 40/160), loud, misfire, muzzle-loading, rifled</td></tr>
+<tr data-class="simple"><td>Rifled carbine</td><td>300 gp</td><td>1d12 piercing</td><td>5 lb.</td><td>Ammunition (range 80/320), loud, misfire, muzzle-loading, two-handed, rifled</td></tr>
+<tr data-class="martial"><td>Rifled musket</td><td>315 gp</td><td>2d8 piercing</td><td>10 lb.</td><td>Ammunition (range 100/400), loud, misfire, muzzle-loading, two-handed, rifled</td></tr>
+</tbody></table>
+
+<h3 id="WeaponDescriptions">Weapon Descriptions</h3>
+<p>The following items are or might become available to PCs in the Zeitgeist Adventure Path. Check with your GM for availability.</p>
+<p><strong>Pistol.</strong> A muzzle-loaded one-handed firearm with a firegem percussion cap. Pistols fire lead ball ammunition.</p>
+<p><strong>Carbine.</strong> Like a pistol, but with a stock and barrel, with a total length of three to four feet.</p>
+<p><strong>Grenade.</strong> This heavy metal hand-thrown explosive resembles a somewhat rounded dodecahedron. Small firegem percussion caps at its vertices ignite the firedust inside when they are struck with sufficient force, which sends shards of metal in all directions. Sometimes these caps do not ignite at first impact, so grenades hold the risk of bouncing and exploding somewhere other than their intended target.</p>
+<p>When you throw a grenade, choose a creature or an unoccupied 5-foot space. (If the creature occupies a space greater than 5 feet, choose one of the squares it occupies.) Make a ranged weapon attack against AC 10. If the attack misses, the grenade veers off course, missing by 5 feet in a random direction, or 10 feet if the target area was at long range. Each creature in a 5-foot radius of where the grenade lands must make a DC 12 Dexterity saving throw, taking 3d6 damage on a failure. Half of this damage is bludgeoning, and half piercing.</p>
+<p>If you targeted a creature and the attack roll is a <a href="#/rules/phb-damage-and-healing/CriticalHits">critical hit</a>, the grenade directly strikes that creature (or the creature of your choice, if there are multiple). The creature takes 6d6 damage split between bludgeoning and piercing and cannot attempt a saving throw for half damage. Other creatures in the area make saving throws and take damage as normal.</p>
+<p><strong>Musket.</strong> The extended barrel of this firearm, bringing it to a total length of over five and a half feet, is an attempt to grant long range accuracy.</p>
+<p><strong>Rifled Carbine.</strong> Effectively just a carbine which has had the last few inches of the barrel rifled. These weapons use different ammunition—the Latimer bullet, which is more conical. The bullet's hollow flared tail expands from the force of the ignited firegems, forcing the edges of the bullet against the spiral grooves of the inside of the barrel, imparting a spin that stabilizes the bullet and enhances accuracy at range.</p>
+<p><strong>Rifled Musket.</strong> Effectively just a musket with a rifled barrel.</p>
+<p><strong>Shotgun.</strong> This smoothbore weapon fires pellets that spread out, striking a roughly 5-foot radius at a range of 90 feet. It is not particularly effective at distance, but can be devastating point-blank.</p>
+<p><strong>Target Pistol.</strong> Effectively just a pistol with a rifled barrel.</p>
+
+<h3 id="NewWeaponTraits">New Weapon Traits</h3>
+<p>The weapons listed above may have one or more of the following traits.</p>
+<p><strong>Loud.</strong> Firearms are noisy and expel a lot of powder when fired. After you make an attack with a firearm, you have disadvantage on Dexterity (<a class="tooltip-hover skill-tooltip" data-tooltip-href="/skills/5-tooltip" href="/sources/dnd/free-rules/playing-the-game#Skills">Stealth</a>) checks to remain hidden or move silently until the end of your next turn, and other creatures have advantage on Wisdom (<a class="tooltip-hover skill-tooltip" data-tooltip-href="/skills/14-tooltip" href="/sources/dnd/free-rules/playing-the-game#Skills">Perception</a>) checks to discern your location.</p>
+<p><strong>Misfire.</strong> Occasionally a firearm fails to fire due to fouling or the round getting stuck. If the d20 roll is a 1 when making a ranged attack, then in addition to missing the target the firearm is considered to have misfired. You must clear the barrel using a <a href="#/equipment/gun-kit">gun kit</a> as an action before it may be fired again (note that the cleared ammunition may be used again). If the d20 roll is a 1 and you had disadvantage on the roll, then you have cracked the barrel and the firearm is useless until repaired (requiring a day of work with a gun kit or a use of <a href="#/spells/mending">mending</a>).</p>
+<p>Magical guns never misfire or break from regular use.</p>
+<p><strong>Muzzle-Loading.</strong> Because of the extreme time required to reload this weapon, you must spend an action or bonus action to reload before you can shoot again.</p>
+<p><strong>Rifled.</strong> Rifling extends the range at which a firearm can accurately hit a target. You can spend an action to aim down the weapon's sight, and choose a creature you can see. Until you stop aiming, quadruple the weapon's short and long ranges for the purpose of attacking that target.</p>
+<p>Each turn thereafter you can spend an action or bonus action to continue aiming at the same target or switch to another target you can see. If you move or take damage, your aim is ruined and must start over again. Adding rifling to a weapon adds 50 gp to its cost.</p>
+<p><strong>Scatter.</strong> If you have advantage on an attack roll with a shotgun and both rolls hit the target, the weapon deals an additional 1d10 damage. If you have disadvantage, and one attack roll would have hit but the other misses, it still deals 1d4 damage.</p>
+
+<h3 id="AmmunitionandExplosives">Ammunition and Explosives</h3>
+<table data-category="Adventuring gear">
+<caption>Ammunition and Explosives</caption>
+<thead><tr><th>Item</th><th>Cost</th><th>Weight</th></tr></thead>
+<tbody>
+<tr data-group="Firearm ammunition"><td>Ammunition, bullets and firedust (20 shots)</td><td>1 gp</td><td>2 lb.</td></tr>
+<tr data-group="Explosives" data-html="explosive-alchemicals"><td>Firedust, cask</td><td>20 gp</td><td>20 lb.</td></tr>
+</tbody></table>
+<p><strong>Ammunition.</strong> Each shot is a paper cartridge holding firedust and a bullet. To reload a muzzle-loading firearm, the gunman tears the cartridge open, pours the firedust down the barrel, then packs in the bullet with a ramrod.</p>
+<p>Cover-piercing ammunition, for firearms with a <a href="#/equipment/reinforced-barrel">reinforced barrel</a>, costs twice as much as normal ammunition.</p>
+
+<h3 id="FirearmEnhancements">Firearm Enhancements</h3>
+<div class="zg-block" data-block="enhancements"><p><em>Gunsmiths can craft firearm enhancements, or they can be requisitioned with a Favor level 2. Alchemical launchers, sniper scopes, and suppressors can be retrofitted onto existing weapons. Ammunition clips and reinforced barrels can only be added when a weapon is crafted, not retrofitted.</em></p></div>
+<table data-category="Adventuring gear" data-group="Firearm enhancements" data-note="enhancements">
+<caption>Firearm Enhancements</caption>
+<thead><tr><th>Item</th><th>Price</th><th>Weight</th></tr></thead>
+<tbody>
+<tr><td>Alchemical launcher</td><td>1,000 gp</td><td>5 lb.</td></tr>
+<tr><td>Ammunition clip</td><td>1,000 gp</td><td>1 lb.</td></tr>
+<tr><td>Reinforced barrel</td><td>500 gp</td><td>1 lb.</td></tr>
+<tr><td>Sniper scope</td><td>1,000 gp</td><td>2 lb.</td></tr>
+<tr><td>Suppressor</td><td>500 gp</td><td>1 lb.</td></tr>
+</tbody></table>
+<p><strong>Alchemical Launcher.</strong> As an action, you can load one grenade or similar item such as <a href="#/equipment/alchemists-fire-flask">alchemist's fire</a> or <a href="#/equipment/holy-water-flask">holy water</a> into this underslung launcher. You can use the item as if it were in your hand. If the item normally requires a ranged attack, it uses your gun's attack bonus and range.</p>
+<p><strong>Ammunition Clip.</strong> For a pistol, an ammunition clip is a revolver cylinder that lets you fire six shots before you need to reload. For a carbine, musket, or shotgun, an ammunition clip is a stripper clip that instead holds five rounds. Replacing a clip requires an action or bonus action.</p>
+<p><strong>Reinforced Barrel.</strong> You've modified your barrel to fire heavier rounds, such as cover-piercing ammunition. If your GM uses the alternate rules of attacks hitting <a href="#/rules/phb-cover">cover</a>, if you hit cover you deal half the weapon's damage to its target, unless the attack fails to damage the cover.</p>
+<p>You can also attack a creature with total cover; you take a −5 penalty to your attack roll (in addition to disadvantage since you likely cannot see the target), and if you hit you deal half damage. These rounds usually only work through less than a foot of wood or dirt, a few inches of stone, or a half-inch of metal.</p>
+<p>Cover-piercing ammunition costs twice as much as normal ammunition.</p>
+<p><strong>Sniper Scope.</strong> This enhancement is only effective on rifled weapons. You can aim down this finely-tuned telescopic sight without needing to spend an action. However, you are considered blind except against creatures in a direct line from you to your target. The blindness lasts until your next turn.</p>
+<p><strong>Suppressor.</strong> Your shots are relatively quiet, and firearms with a suppressor lose the Loud trait. If you are hidden when you attack, you remain hidden from creatures more than 50 feet from you. A creature struck does, however, know the direction the shot came from.</p>
+
+<h3 id="OtherGear">Other Gear</h3>
+<table>
+<caption>Other Gear</caption>
+<thead><tr><th>Item</th><th>Price</th><th>Weight</th></tr></thead>
+<tbody>
+<tr data-category="Adventuring gear" data-group="Other gear"><td>Gun kit</td><td>25 gp</td><td>—</td></tr>
+<tr data-category="Tools" data-group="Artisan's Tools"><td>Gunsmith's tools</td><td>50 gp</td><td>—</td></tr>
+<tr data-category="Adventuring gear" data-group="Other gear"><td>Handcuffs</td><td>2 gp</td><td>—</td></tr>
+</tbody></table>
+<p><strong>Gun Kit.</strong> The tools and supplies to clean and repair a firearm. When a firearm <a href="#/equipment?prop=misfire">misfires</a>, you must clear the barrel using a gun kit as an action before it may be fired again. A cracked barrel takes a day of work with a gun kit (or a use of <a href="#/spells/mending">mending</a>) to repair.</p>
+<p><strong>Gunsmith's Tools.</strong> Gunsmiths use these tools to make, modify and maintain firearms. The Gunsmith theme's feat, The Man with Two Guns Is God, grants proficiency with them, and with it the means to craft grenades, rifled firearms and rifling kits.</p>
+<p><strong>Handcuffs.</strong> Every constable has access to binding ropes as well as handcuffs (albeit not quite as advanced as the modern variety). Most handcuffs include gold wire or thread, which can be tied off after the cuffs are closed to prevent creatures from teleporting while wearing them: a creature wearing a full loop of gold cannot teleport or be teleported. In special cases, <a href="#/items/mage-cuffs">mage-cuffs</a> can be requisitioned.</p>
+</div>
+</body></html>

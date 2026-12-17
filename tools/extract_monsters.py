@@ -7,9 +7,10 @@ text is the section's own content plus any sub-sections that hold no stat blocks
 (so "Lair Actions" / "Regional Effects" stay with their dragon). Sub-sections that
 hold stat blocks become their own records. Each creature lists the records it sits
 inside, innermost first.
+
+Pages come from the saved books and from the books kept in tools/books (Zeitgeist).
 """
 import copy
-import glob
 import json
 import os
 import re
@@ -17,15 +18,15 @@ import sys
 from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ddb import (BOOKS, CONDITIONS, DAMAGE, clean_html, conditions_caused, damage_types, ddb_slug,
-                 heading_level, load_article, norm_name, page_path, slugify, text_of)
+from ddb import (BOOKS, CLASH_LABEL, CONDITIONS, DAMAGE, book_pages, clash_name, clean_html, conditions_caused,
+                 damage_types, ddb_slug, heading_level, load_article, norm_name, page_path, slugify, text_of)
 
 ROOT, OUT, LORE_OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 
 # Pages to skip entirely: Tasha's summon spirits live inside their spells.
 SKIP_PAGES = {("TCE", "Magical Miscellany")}
 # When the same creature (same D&D Beyond id) appears twice, keep the first source in this order.
-SOURCE_PRIORITY = ["MM", "MPMM", "ERLW", "TCE", "DMG", "XGE", "PHB"]
+SOURCE_PRIORITY = ["MM", "MPMM", "ERLW", "TCE", "DMG", "XGE", "PHB", "ZG"]
 
 SIZES = ["Tiny", "Small", "Medium", "Large", "Huge", "Gargantuan"]
 TYPES = ["aberration", "beast", "celestial", "construct", "dragon", "elemental", "fey", "fiend",
@@ -39,6 +40,7 @@ LABELS = [  # (regex at start of a stat line, field)
     (r"Damage Immunities", "immune"), (r"Condition Immunities", "condImmune"),
     (r"Immunities", "immunities"), (r"Senses?", "senses"), (r"Languages", "languages"),
     (r"Challenge", "challenge"), (r"Proficiency Bonus", "pb"),
+    (r"Equipment", "equipment"),        # Zeitgeist's stat blocks list what the creature carries
 ]
 LANG_STOP = {"Common plus", "Telepathy", "Understands", "Any", "The", "It", "Its", "Plus", "Speaks",
              "Can", "But", "Usually", "Knew", "Life", "One", "Two", "Three", "Four", "Five", "All",
@@ -414,7 +416,7 @@ def environments(root):
 
 def main():
     found, lore = [], {}
-    for path in sorted(glob.glob(os.path.join(ROOT, "*", "*.html"))):
+    for path in book_pages(ROOT):
         book_dir = os.path.basename(os.path.dirname(path))
         source = BOOKS[book_dir][0]
         page = os.path.basename(path).split(" - ")[0]
@@ -453,6 +455,13 @@ def main():
             rec["npc"] = npc_page
             rec["_own"] = rids[0] if rids and chain and chain[-1].rid == rids[0] else None
             found.append(rec)
+
+    # a name another book already uses gets its book's label ("Pistol (Zeitgeist)"), and an id to match
+    for src in CLASH_LABEL:
+        taken = {norm_name(r["name"]) for r in found if r["source"] != src}
+        for r in found:
+            if r["source"] == src and norm_name(r["name"]) in taken:
+                r["name"], r["_slug"] = clash_name(r["name"], src, taken), None
 
     # de-duplicate (same D&D Beyond id in two books) and assign ids
     found.sort(key=lambda r: SOURCE_PRIORITY.index(r["source"]))

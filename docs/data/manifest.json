@@ -1,5 +1,5 @@
 {
- "built": "2026-12-15T16:34:22Z",
+ "built": "2026-12-17T14:55:54Z",
  "books": [
   {
    "code": "PHB",
@@ -28,6 +28,10 @@
   {
    "code": "ERLW",
    "name": "Eberron: Rising from the Last War"
+  },
+  {
+   "code": "ZG",
+   "name": "Zeitgeist"
   }
  ],
  "files": {
@@ -51,11 +55,11 @@
  "counts": {
   "spells": 477,
   "conditions": 15,
-  "monsters": 741,
-  "lore": 741,
-  "equipment": 289,
-  "weapon-properties": 15,
-  "items": 507,
+  "monsters": 745,
+  "lore": 742,
+  "equipment": 314,
+  "weapon-properties": 20,
+  "items": 508,
   "classes": 116,
   "races": 76,
   "feats": 74,

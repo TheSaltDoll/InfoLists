@@ -7,16 +7,16 @@ An item is a heading followed by a metadata line naming a type and a rarity
 layout wrappers, so pages are flattened first. Grouped entries ("Weapon, +1, +2, or +3")
 keep their per-variant D&D Beyond links as aliases, so links to any variant resolve.
 Families whose versions differ in rarity also get one record per version (item_versions.py).
+Pages come from the saved books and from the books kept in tools/books (Zeitgeist's mage-cuffs).
 """
-import glob
 import json
 import os
 import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ddb import (BOOKS, DAMAGE, clean_html, conditions_caused, damage_types, ddb_slug, heading_level,
-                 load_article, norm_name, slugify, text_of)
+from ddb import (BOOKS, CLASH_LABEL, DAMAGE, book_pages, clash_name, clean_html, conditions_caused, damage_types,
+                 ddb_slug, heading_level, load_article, norm_name, slugify, text_of)
 from extract_equipment import extract as extract_equipment, flatten
 from item_versions import split_families
 
@@ -149,7 +149,9 @@ AXES = {"battleaxe", "greataxe", "handaxe"}
 
 def base_items(rec, equipment):
     """Equipment ids a magic weapon/armor item can be built on."""
-    weapons = [e for e in equipment if e["category"] == "Weapon" and e.get("weaponClass") != "firearm"]
+    # firearms (DMG, Zeitgeist) and grenades aren't bases for magic weapons
+    weapons = [e for e in equipment if e["category"] == "Weapon" and e.get("weaponClass") != "firearm"
+               and not e.get("firearm") and not e.get("explosive")]
     ammo = [e for e in equipment if e.get("group") == "Ammunition"]
     armor = [e for e in equipment if e["category"] == "Armor"]
     sub = rec["subtype"].lower()
@@ -221,7 +223,7 @@ def main():
     root, out = sys.argv[1], sys.argv[2]
     equipment, _ = extract_equipment(root)
     items, used, bodies = [], set(), {}
-    for path in sorted(glob.glob(os.path.join(root, "*", "*.html"))):
+    for path in book_pages(root):        # the books kept in tools/books come last
         source = BOOKS[os.path.basename(os.path.dirname(path))][0]
         page = os.path.basename(path).split(" - ")[0]
         art = load_article(path)
@@ -229,6 +231,8 @@ def main():
             a = h.find("a", class_="magic-item-tooltip")
             slug = ddb_slug(a["href"])[0] if a else None
             name = text_of(h)
+            if source in CLASH_LABEL:          # "Name (Zeitgeist)" when another book has an item of that name
+                name = clash_name(name, source, {norm_name(r["name"]) for r in items if r["source"] != source})
             rec = {"name": name, "source": source, "ref": {"page": page, "anchor": h.get("id")}}
             rec.update(parse_meta(meta))
             rid = slug or slugify(name)

@@ -4,6 +4,7 @@ const SETTINGS_KEY = "dndref.settings.v1";
 
 const DEFAULTS = {
   books: null,          // null = every book enabled; otherwise array of enabled codes
+  knownBooks: null,     // the book codes this device has seen; a book added later starts enabled (see loadData)
   theme: "auto",        // auto | dark | light
   size: "m",            // s | m | l | xl
   searchText: false,    // search descriptions as well as names
@@ -71,11 +72,29 @@ export function loadLazy(key) {
   return lazyLoads[key];
 }
 
+// The seven books every version before 0.13.0 had: a device that saved settings then knew these.
+const FIRST_BOOKS = ["PHB", "DMG", "MM", "XGE", "TCE", "MPMM", "ERLW"];
+
+/** A book added to the app (Zeitgeist in 0.13.0) starts enabled, even where some book was turned off before. */
+function enableNewBooks(codes) {
+  const known = settings.knownBooks || FIRST_BOOKS;
+  if (settings.books) {
+    const fresh = codes.filter((c) => !known.includes(c) && !settings.books.includes(c));
+    if (fresh.length) settings.books = [...settings.books, ...fresh];
+    if (codes.every((c) => settings.books.includes(c))) settings.books = null;
+  }
+  if (String(settings.knownBooks) !== String(codes)) {
+    settings.knownBooks = codes;
+    saveSettings();
+  }
+}
+
 export async function loadData(prepare) {
   const manifest = await getJSON("data/manifest.json");
   data.manifest = manifest;
   data.books = manifest.books;
   for (const b of manifest.books) data.bookName[b.code] = b.name;
+  enableNewBooks(manifest.books.map((b) => b.code));
   const entries = await Promise.all(
     Object.entries(manifest.files).map(async ([key, file]) => [key, await getJSON(`data/${file}`)])
   );

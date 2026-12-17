@@ -6,9 +6,10 @@ import { itemListDetails, itemsBuiltOn } from "./items.js";
 
 const CATEGORIES = ["Weapon", "Armor", "Adventuring gear", "Tools", "Mounts and animals", "Tack and vehicles", "Trade goods", "Expenses"];
 const DAMAGE = ["bludgeoning", "piercing", "slashing", "fire", "force", "lightning", "necrotic", "radiant"];
-const PROPS = ["ammunition", "finesse", "heavy", "light", "loading", "reach", "special", "thrown", "two-handed", "versatile", "burst fire", "reload"];
+const PROPS = ["ammunition", "finesse", "heavy", "light", "loading", "reach", "special", "thrown", "two-handed", "versatile", "burst fire", "reload",
+  "loud", "misfire", "muzzle-loading", "rifled", "scatter"];         // the last five are Zeitgeist's
 const KIND_ORDER = ["Simple melee weapon", "Simple ranged weapon", "Martial melee weapon", "Martial ranged weapon",
-  "Renaissance firearm", "Modern firearm", "Futuristic firearm", "Light armor", "Medium armor", "Heavy armor", "Shield"];
+  "Simple firearm", "Martial firearm", "Renaissance firearm", "Modern firearm", "Futuristic firearm", "Light armor", "Medium armor", "Heavy armor", "Shield"];
 const kindRank = (k) => (KIND_ORDER.includes(k) ? KIND_ORDER.indexOf(k) : 100);
 const COST_STEPS = [[0.01, "1 cp"], [0.1, "1 sp"], [1, "1 gp"], [5, "5 gp"], [10, "10 gp"], [25, "25 gp"], [50, "50 gp"],
   [100, "100 gp"], [500, "500 gp"], [1000, "1,000 gp"], [10000, "10,000 gp"]];
@@ -21,15 +22,18 @@ export function prepareEquipment(r) {
   return r;
 }
 
-/** "Martial melee weapon", "Light armor", "Artisan's tools", … */
+/** "Martial melee weapon", "Light armor", "Artisan's tools", … Zeitgeist's firearms are simple or martial ("Martial firearm"). */
 export function kindText(r) {
-  if (r.category === "Weapon") return r.weaponClass === "firearm" ? `${r.group.replace(/ firearms$/, "")} firearm` : `${cap(r.weaponClass)} ${r.attack} weapon`;
+  if (r.category === "Weapon") {
+    if (r.weaponClass === "firearm") return `${r.group.replace(/ firearms$/, "")} firearm`;
+    return r.firearm ? `${cap(r.weaponClass)} firearm` : `${cap(r.weaponClass)} ${r.attack} weapon`;
+  }
   if (r.category === "Armor") return r.armorType === "shield" ? "Shield" : `${cap(r.armorType)} armor`;
   return r.group && r.group !== r.category ? r.group : r.category;
 }
 
 function statText(r) {
-  if (r.category === "Weapon") return r.damageDice ? `${r.damageDice} ${r.damageType}` : "No damage";
+  if (r.category === "Weapon") return r.damageDice ? `${r.damageDice} ${r.damageType}` : r.damageText || "No damage";
   if (r.category === "Armor") return `AC ${r.acText}`;
   if (r.speed) return r.speed;
   return r.weightText || "";
@@ -59,8 +63,8 @@ export const equipmentList = {
       value: (r) => r._kind },
     { key: "cost", label: "Cost", kind: "range", options: COST_STEPS.map(([v, l]) => opt(String(v), l)), value: (r) => r.cost },
     { key: "weight", label: "Weight (lb.)", short: "Weight", kind: "range", options: WEIGHT_STEPS.map((w) => opt(String(w), String(w))), value: (r) => r.weight },
-    { key: "wclass", label: "Weapon class", kind: "multi", options: [opt("simple", "Simple"), opt("martial", "Martial"), opt("firearm", "Firearm (DMG optional rule)")],
-      value: (r) => r.weaponClass },
+    { key: "wclass", label: "Weapon class", kind: "multi", options: [opt("simple", "Simple"), opt("martial", "Martial"), opt("firearm", "Firearm")],
+      value: (r) => (r.firearm ? [r.weaponClass, "firearm"] : r.weaponClass) },     // a Zeitgeist pistol is martial and a firearm
     { key: "attack", label: "Melee or ranged", kind: "multi", options: [opt("melee", "Melee"), opt("ranged", "Ranged")], value: (r) => r.attack },
     { key: "dtype", label: "Damage type", kind: "multi", options: DAMAGE.map((d) => opt(d, cap(d))), value: (r) => r.damageType,
       chip: (o) => `${o.label} damage` },
@@ -114,7 +118,8 @@ export function equipmentDetail(r) {
   const cells = [];
   cells.push(["Cost", esc(r.costText || "—")], ["Weight", esc(r.weightText || "—")]);
   if (r.category === "Weapon") {
-    cells.push(["Damage", r.damageDice ? `${esc(r.damageDice)} ${esc(r.damageType)}${r.versatile ? `<br><span class="note">${esc(r.versatile)} two-handed</span>` : ""}` : "None"]);
+    cells.push(["Damage", r.damageDice ? `${esc(r.damageDice)} ${esc(r.damageType)}${r.versatile ? `<br><span class="note">${esc(r.versatile)} two-handed</span>` : ""}`
+      : r.damageText ? `${esc(r.damageText)}<br><span class="note">See below</span>` : "None"]);
     cells.push(["Range", esc(r.range ? `${r.range} ft.` : r.properties.includes("reach") ? "Reach (+5 ft.)" : "Melee")]);
   }
   if (r.category === "Armor") {
@@ -139,6 +144,7 @@ export function equipmentDetail(r) {
       ${propChips ? `<div class="facts">${propChips}</div>` : ""}
       ${r.html ? `<div class="prose">${r.html}</div>` : ""}
       ${propDefs.length ? `<details class="lore" open><summary>Weapon properties</summary><div class="prose">${propDefs.join("")}</div></details>` : ""}
+      ${r.rulesHtml ? `<details class="lore"><summary>Firearms in Zeitgeist</summary><div class="prose">${r.rulesHtml}</div></details>` : ""}
       ${r.xgeHtml ? `<details class="lore"><summary>Xanathar's Guide: using these tools</summary><div class="prose">${r.xgeHtml}</div></details>` : ""}
       ${creature ? `<h2>Statistics</h2><ul class="list"><li><a class="row row-plain" href="#/monsters/${esc(creature.id)}"><span class="row-main"><span class="row-name">${esc(creature.name)}</span><span class="row-meta"><span>Open its stat block</span></span></span></a></li></ul>` : ""}
       ${itemListDetails("Magic items made from it", itemsBuiltOn(r.id), false, true)}

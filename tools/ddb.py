@@ -18,6 +18,26 @@ BOOKS = {
     "Eberron Rising From the Last War": ("ERLW", "Eberron: Rising from the Last War"),
 }
 
+# Books kept in this repo rather than in the saved D&D Beyond pages: hand transcriptions written in
+# D&D Beyond's markup, one folder per book under tools/books, pages named like the saved ones ("Equipment - Zeitgeist.html").
+LOCAL_ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "books")
+BOOKS["Zeitgeist"] = ("ZG", "Zeitgeist")
+# An entry from these books whose name another book already uses for the same kind of entry
+# gets the book's label after its name: "Pistol (Zeitgeist)" beside the DMG's Pistol.
+CLASH_LABEL = {"ZG": "Zeitgeist"}
+
+
+def book_pages(root):
+    """Every page to scan: the saved books under root, then the books kept in tools/books."""
+    return (sorted(glob.glob(os.path.join(root, "*", "*.html")))
+            + sorted(glob.glob(os.path.join(LOCAL_ROOT, "*", "*.html"))))
+
+
+def clash_name(name, source, taken):
+    """name, or "name (Label)" when name is in taken (normalised names of other books' entries)."""
+    label = CLASH_LABEL.get(source)
+    return f"{name} ({label})" if label and norm_name(name) in taken else name
+
 ROUTE_FOR_TOOLTIP = {
     "spell-tooltip": "spells",
     "monster-tooltip": "monsters",
@@ -120,6 +140,8 @@ def rewrite_link(a):
     cls = a.get("class") or []
     route = next((ROUTE_FOR_TOOLTIP[c] for c in cls if c in ROUTE_FOR_TOOLTIP), None)
     href = a.get("href", "") or ""
+    if href.startswith("#/"):              # an in-app link written by hand (tools/books); adds no tags
+        return href
     if route in ("spells", "monsters", "items", "equipment"):
         slug, _ = ddb_slug(href)
         if not slug:                       # "/vehicles/galley" has no numeric id

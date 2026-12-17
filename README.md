@@ -2,6 +2,8 @@
 
 A home-screen reference app for iPhone (designed for the 12 Pro Max), built from saved D&D Beyond source-book pages. It covers **spells**, **monsters** (with lore), **magic items**, **equipment**, **conditions**, **character options** (classes and subclasses, races and subraces, feats, backgrounds) and the **rules chapters** (combat, adventuring, spellcasting, the DM's tools). The More tab searches every section at once and keeps your **bookmarks** and **saved searches** (a list's filters and sort under a name). **My lists** are lists you build yourself: the spells you've prepared, the creatures for a session. Add an entry from the list button beside the star on its page, or tap **Select** on any list to add several at once. Dice in the text (damage, hit points, "roll a d20", saving throws, attack bonuses, roll tables) can be tapped to **roll** them, and More has a dice roller.
 
+Besides the seven D&D Beyond books, the app has a little from the **Zeitgeist** Player's Guide (EN5ider), source "ZG": its gear and firearms, the four allied stat blocks (police officer, soldier, unit, company) and mage-cuffs. These are typed in by hand in `tools/books/Zeitgeist`, not read from saved pages. Where a name is already taken by another book, the Zeitgeist entry is called "Pistol (Zeitgeist)".
+
 ## Repository layout
 
 ```
@@ -36,11 +38,14 @@ docs/                 the app (GitHub Pages publishes this folder)
   manifest.webmanifest
 tools/                data pipeline (Python 3 + BeautifulSoup + lxml)
   build.py            runs every extractor and writes docs/data
-  ddb.py              shared parsing helpers for D&D Beyond pages
+  ddb.py              shared parsing helpers for D&D Beyond pages; the list of books
+  books/Zeitgeist/    Zeitgeist Player's Guide pages typed in by hand, in D&D Beyond's markup, so the
+                      extractors read them like the saved books (equipment, allied stat blocks, mage-cuffs)
   extract_spells.py   spells, derived filter tags and class spell lists
   extract_conditions.py
   extract_monsters.py   stat blocks, derived filter fields, lore sections, environments
-  extract_equipment.py  PHB equipment tables and descriptions, Xanathar's tool details, DMG firearms
+  extract_equipment.py  PHB equipment tables and descriptions, Xanathar's tool details, DMG firearms,
+                        Zeitgeist gear and firearms
   extract_items.py      magic items, variants, derived tags, matching to base weapons and armor
   item_versions.py      splits items whose versions differ in rarity (Belt of Giant Strength, Spell Scroll,
                         Weapon +1/+2/+3) into one entry per version, with a chart of the family on each
@@ -81,6 +86,8 @@ python3 tools/build.py path/to/source
 The build ends with a line like `links: g 4052/4052, name 198/203, …`. That's the linking step: rules terms in the text ("advantage", "Perception", "Dash", "darkvision") become links to the rules section that explains them, and cross-references the saved pages lost their addresses for ("see chapter 9", "hermit") are matched by name. Anything it can't place stays plain text. `python3 tools/audit_links.py` then checks that every link leads to an entry.
 
 To add a rules chapter, add its page to `CHAPTERS` in `tools/extract_rules.py` and rebuild.
+
+The Zeitgeist pages in `tools/books/Zeitgeist` are part of the repo, so every rebuild includes them; edit those files to correct or add Zeitgeist entries. Each page notes at the top how it was typed in and where it differs from the printed guide.
 
 ## Fixing a wrongly tagged spell
 
